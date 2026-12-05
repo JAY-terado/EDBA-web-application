@@ -211,11 +211,7 @@ export default function TrustedInstitutions() {
                             src={client.logo}
                             alt={`${client.name} logo`}
                             className="max-h-[42px] max-w-[42px] sm:max-h-[50px] sm:max-w-[50px] object-contain select-none mix-blend-multiply"
-                            style={{
-                              imageRendering: "-webkit-optimize-contrast",
-                              transform: "translateZ(0)",
-                              backfaceVisibility: "hidden",
-                            }}
+                            style={{ imageRendering: "auto" }}
                             loading="eager"
                           />
                         </div>

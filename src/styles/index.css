@@ -191,11 +191,7 @@ a[role="button"]:active,
     padding: 1.75rem !important;
   }
   .stage-carousel-nest-hub {
-    height: 500px !important;
-  }
-  .phone-frame-nest-hub {
-    transform: scale(0.84) !important;
-    transform-origin: bottom center !important;
+    height: 545px !important;
   }
   .modal-nest-hub {
     max-height: 94dvh !important;
@@ -226,11 +222,7 @@ a[role="button"]:active,
     padding: 1.5rem !important;
   }
   .stage-carousel-nest-hub {
-    height: 410px !important;
-  }
-  .phone-frame-nest-hub {
-    transform: scale(0.72) !important;
-    transform-origin: bottom center !important;
+    height: 470px !important;
   }
   .modal-nest-hub {
     max-height: 95dvh !important;

@@ -47,9 +47,10 @@ export const HeroShowcase: React.FC = () => {
             alt="EDBA Admin Dashboard"
             width={1672}
             height={941}
+            style={{ imageRendering: "auto" }}
             className="w-full h-auto block select-none pointer-events-none rounded-2xl sm:rounded-3xl"
             loading="eager"
-            decoding="sync"
+            decoding="async"
           />
         </motion.div>
 

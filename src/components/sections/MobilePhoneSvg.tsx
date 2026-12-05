@@ -25,9 +25,12 @@ export const MobilePhoneSvg: React.FC<MobilePhoneSvgProps> = ({ className = "" }
         <img
           src={PHONE_SCREEN_IMG}
           alt="EDBA Student App"
+          width={941}
+          height={2048}
+          style={{ imageRendering: "auto" }}
           className="w-full h-full object-cover block"
           loading="eager"
-          decoding="sync"
+          decoding="async"
         />
 
         {/* Specular Glass Sheen Overlay */}

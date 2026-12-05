@@ -95,8 +95,40 @@ export default function EducationManagementPlatform() {
   // Autoplay control
   const [isHovered, setIsHovered] = useState(false);
 
-  const CARD_WIDTH = 286;
-  const CARD_HEIGHT = 622; // Exact integer dimensions matching 941x2048 aspect ratio and zero subpixel blur
+  // Native integer pixel sizing (avoids parent CSS scale() & 3D texture flattening so Retina screens stay razor-sharp)
+  const getStageMetrics = () => {
+    if (typeof window === "undefined") {
+      return { cardWidth: 244, cardHeight: 531, bottomOffset: 56, pedestalWidth: 920, pedestalHeight: 112, x1: 158, x2: 296, x3: 424 };
+    }
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const isLandscape = w > h;
+
+    if (w >= 900 && isLandscape && h <= 680) {
+      return { cardWidth: 184, cardHeight: 400, bottomOffset: 42, pedestalWidth: 740, pedestalHeight: 92, x1: 124, x2: 232, x3: 332 };
+    }
+    if (w >= 900 && isLandscape && h <= 820) {
+      return { cardWidth: 214, cardHeight: 466, bottomOffset: 48, pedestalWidth: 840, pedestalHeight: 102, x1: 142, x2: 266, x3: 380 };
+    }
+    if (w >= 1024) {
+      return { cardWidth: 244, cardHeight: 531, bottomOffset: 56, pedestalWidth: 920, pedestalHeight: 112, x1: 158, x2: 296, x3: 424 };
+    }
+    if (w >= 640) {
+      return { cardWidth: 218, cardHeight: 474, bottomOffset: 50, pedestalWidth: 720, pedestalHeight: 100, x1: 138, x2: 256, x3: 364 };
+    }
+    return { cardWidth: 184, cardHeight: 400, bottomOffset: 42, pedestalWidth: 500, pedestalHeight: 84, x1: 114, x2: 210, x3: 294 };
+  };
+
+  const [stageMetrics, setStageMetrics] = useState(getStageMetrics);
+
+  useEffect(() => {
+    const handleResize = () => setStageMetrics(getStageMetrics());
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const CARD_WIDTH = stageMetrics.cardWidth;
+  const CARD_HEIGHT = stageMetrics.cardHeight;
   const TOTAL_SLIDES = SLIDES_DATA.length;
   const DRAG_SENSITIVITY = 200; // pixels of drag per slide
 
@@ -273,8 +305,8 @@ export default function EducationManagementPlatform() {
         {/* 3D CIRCULAR CAROUSEL & STATIONARY IPHONE STAGE            */}
         {/* ========================================================= */}
         <div
-          className="relative w-full max-w-[1280px] mx-auto h-[480px] xs:h-[520px] sm:h-[590px] lg:h-[640px] stage-carousel-nest-hub flex items-center justify-center overflow-hidden cursor-hand-grab active:cursor-hand-grabbing select-none"
-          style={{ perspective: "1200px", touchAction: "pan-y", cursor: isDragging ? DRAG_GRABBING_CURSOR : DRAG_GRAB_CURSOR }}
+          className="relative w-full max-w-[1280px] mx-auto h-[475px] sm:h-[560px] lg:h-[620px] stage-carousel-nest-hub flex items-center justify-center overflow-hidden cursor-hand-grab active:cursor-hand-grabbing select-none"
+          style={{ touchAction: "pan-y", cursor: isDragging ? DRAG_GRABBING_CURSOR : DRAG_GRAB_CURSOR }}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onPointerDown={handlePointerDown}
@@ -291,16 +323,20 @@ export default function EducationManagementPlatform() {
           />
 
 
-          {/* Scalable Container for 3D Stage, Stationary Frame & Cards */}
-          <div className="relative w-full h-full flex items-end justify-center scale-[0.62] xs:scale-[0.68] sm:scale-[0.78] lg:scale-[0.84] phone-frame-nest-hub origin-bottom transition-transform duration-300">
+          {/* Unscaled Native-Resolution Container for 3D Stage, Stationary Frame & Cards */}
+          <div className="relative w-full h-full flex items-end justify-center">
 
             {/* ========================================================= */}
             {/* 3D CYLINDRICAL STAGE / PEDESTAL (Lowest Layer: zIndex: 1)  */}
             {/* Pure mathematical 3D cylinder strictly under all images  */}
             {/* ========================================================= */}
             <div
-              style={{ zIndex: 1 }}
-              className="absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none select-none w-[700px] sm:w-[900px] lg:w-[1080px] h-[130px] flex items-end justify-center"
+              style={{
+                zIndex: 1,
+                width: `${stageMetrics.pedestalWidth}px`,
+                height: `${stageMetrics.pedestalHeight}px`,
+              }}
+              className="absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none select-none flex items-end justify-center"
             >
               <svg
                 viewBox="0 0 800 130"
@@ -422,32 +458,32 @@ export default function EducationManagementPlatform() {
             {/* ========================================================= */}
             <div
               style={{
-                width: `${CARD_WIDTH + 16}px`,
-                height: `${CARD_HEIGHT + 16}px`,
-                bottom: "64px",
+                width: `${CARD_WIDTH + 14}px`,
+                height: `${CARD_HEIGHT + 14}px`,
+                bottom: `${stageMetrics.bottomOffset - 7}px`,
                 left: "50%",
                 transform: "translateX(-50%)",
                 zIndex: 40,
               }}
-              className="pointer-events-none absolute rounded-[38px] border-[8px] border-[#18191b] shadow-[0_32px_64px_-16px_rgba(15,23,42,0.40),0_12px_24px_-8px_rgba(37,99,235,0.25)] box-border bg-transparent"
+              className="pointer-events-none absolute rounded-[34px] border-[7px] border-[#18191b] shadow-[0_28px_56px_-16px_rgba(15,23,42,0.40),0_12px_24px_-8px_rgba(37,99,235,0.25)] box-border bg-transparent"
             >
               {/* Metallic inner rim highlight */}
-              <div className="absolute inset-0 rounded-[30px] border border-white/20 pointer-events-none" />
+              <div className="absolute inset-0 rounded-[27px] border border-white/20 pointer-events-none" />
 
               {/* Hardware Side Buttons */}
-              <div className="absolute -left-[10px] top-20 w-[3px] h-6 bg-[#2a2b2e] rounded-l-md" />
-              <div className="absolute -left-[10px] top-32 w-[3px] h-10 bg-[#2a2b2e] rounded-l-md" />
-              <div className="absolute -left-[10px] top-45 w-[3px] h-10 bg-[#2a2b2e] rounded-l-md" />
-              <div className="absolute -right-[10px] top-32 w-[3px] h-14 bg-[#2a2b2e] rounded-r-md" />
+              <div className="absolute -left-[9px] top-16 w-[3px] h-5 bg-[#2a2b2e] rounded-l-md" />
+              <div className="absolute -left-[9px] top-26 w-[3px] h-8 bg-[#2a2b2e] rounded-l-md" />
+              <div className="absolute -left-[9px] top-36 w-[3px] h-8 bg-[#2a2b2e] rounded-l-md" />
+              <div className="absolute -right-[9px] top-26 w-[3px] h-12 bg-[#2a2b2e] rounded-r-md" />
             </div>
 
             {/* ========================================================= */}
-            {/* 3D CIRCULAR CARDS TRACK CONTAINER (Middle Layer: z: 20)   */}
-            {/* All cards are above stage (z >= 10); Center card is Z-35  */}
+            {/* CIRCULAR CARDS TRACK CONTAINER (Middle Layer: z: 20)      */}
+            {/* Crisp planar 2D compositing preserves Retina HiDPI text   */}
             {/* ========================================================= */}
             <div
               className="relative w-full h-full flex items-end justify-center pointer-events-auto cursor-hand-grab active:cursor-hand-grabbing"
-              style={{ zIndex: 20, transformStyle: "preserve-3d" }}
+              style={{ zIndex: 20 }}
             >
               {slots.map((k) => {
                 // Map virtual slot index to slide
@@ -458,46 +494,42 @@ export default function EducationManagementPlatform() {
                 const dist = k - pos;
                 const absDist = Math.abs(dist);
 
-                // Show cards up to 3 slots on each side so spread reaches the "Book Free Demo" text
+                // Show cards up to 3 slots on each side
                 if (absDist > 3.2) return null;
 
                 const sign = dist < 0 ? -1 : 1;
 
-                // Loosened curved X-offset calibrated so outer card reaches till the "Book Free Demo" text
+                // Responsive curved X-offset
                 let xPos = 0;
                 if (absDist <= 1) {
-                  xPos = sign * absDist * 185;
+                  xPos = sign * absDist * stageMetrics.x1;
                 } else if (absDist <= 2) {
-                  xPos = sign * (185 + (absDist - 1) * 165);
+                  xPos = sign * (stageMetrics.x1 + (absDist - 1) * (stageMetrics.x2 - stageMetrics.x1));
                 } else {
-                  xPos = sign * (350 + (absDist - 2) * 155);
+                  xPos = sign * (stageMetrics.x2 + (absDist - 2) * (stageMetrics.x3 - stageMetrics.x2));
                 }
 
-                // Smooth 3D circular cylinder depth and inward rotation
-                const translateZ = -absDist * 28;
-                const rotateY = -sign * Math.min(absDist * 10, 20);
-
-                // Gentle upward curve matching the 3D circular orbit
-                const yOffset = -absDist * 8;
+                // Gentle upward curve matching the circular orbit
+                const yOffset = Math.round(-absDist * 6);
 
                 // Smooth scale
                 let scale = 1.0;
                 if (absDist <= 1) {
                   scale = 1.0 - absDist * 0.07;
                 } else if (absDist <= 2) {
-                  scale = 0.93 - (absDist - 1) * 0.08;
+                  scale = 0.93 - (absDist - 1) * 0.07;
                 } else {
-                  scale = Math.max(0.72, 0.85 - (absDist - 2) * 0.08);
+                  scale = Math.max(0.76, 0.86 - (absDist - 2) * 0.07);
                 }
 
-                // Smooth opacity: center 1.0, slot 1 0.92, slot 2 0.78, slot 3 0.55
+                // High-clarity opacity so side screens remain sharp and readable
                 let opacity = 1.0;
                 if (absDist <= 1) {
-                  opacity = 1.0 - absDist * 0.08;
+                  opacity = 1.0 - absDist * 0.02;
                 } else if (absDist <= 2) {
-                  opacity = 0.92 - (absDist - 1) * 0.14;
+                  opacity = 0.98 - (absDist - 1) * 0.05;
                 } else {
-                  opacity = Math.max(0, 0.78 - (absDist - 2) * 0.23);
+                  opacity = Math.max(0, 0.93 - (absDist - 2) * 0.12);
                 }
 
                 const isCenter = absDist < 0.25;
@@ -505,10 +537,10 @@ export default function EducationManagementPlatform() {
                 // Center card is Z-35; all cards are >= 10, strictly above stage (Z-1)
                 const zIndex = isCenter ? 35 : Math.max(10, Math.round(28 - absDist * 6));
 
-                // Clean integer-snapped planar 2D transform for center card to prevent 3D GPU mipmapping
+                // Pure 2D transform on stationary center card for maximum Retina HiDPI sharpness
                 const cardTransform = isStationaryCenter
-                  ? "translate3d(-50%, 0px, 0px)"
-                  : `translate3d(calc(-50% + ${xPos}px), ${yOffset}px, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+                  ? "translateX(-50%)"
+                  : `translate(calc(-50% + ${Math.round(xPos)}px), ${yOffset}px) scale(${scale})`;
 
                 return (
                   <div
@@ -523,48 +555,31 @@ export default function EducationManagementPlatform() {
                       height: `${CARD_HEIGHT}px`,
                       zIndex,
                       opacity,
-                      bottom: "72px",
+                      bottom: `${stageMetrics.bottomOffset}px`,
                       left: "50%",
                       transform: cardTransform,
-                      transformStyle: isStationaryCenter ? "flat" : "preserve-3d",
-                      WebkitBackfaceVisibility: "hidden",
-                      backfaceVisibility: "hidden",
                       willChange: isDragging ? "transform, opacity" : "auto",
                       cursor: isDragging ? DRAG_GRABBING_CURSOR : DRAG_GRAB_CURSOR,
                       transition: isDragging
                         ? "none"
                         : "transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms cubic-bezier(0.22, 1, 0.36, 1)",
                     }}
-                    className={`absolute rounded-[30px] overflow-hidden transition-shadow duration-300 ${isCenter
+                    className={`absolute rounded-[27px] overflow-hidden transition-shadow duration-300 ${isCenter
                         ? "shadow-[0_20px_45px_-12px_rgba(15,23,42,0.25)] bg-[#18191b]"
-                        : "shadow-[0_16px_36px_-8px_rgba(15,23,42,0.18)] border-[5px] border-white/95 bg-white hover:opacity-100 cursor-hand-grab active:cursor-hand-grabbing"
+                        : "shadow-[0_14px_32px_-8px_rgba(15,23,42,0.18)] border-[4px] border-white bg-white hover:opacity-100 cursor-hand-grab active:cursor-hand-grabbing"
                       }`}
                   >
-                    {/* Phone Screen Image with authentic native dynamic island */}
+                    {/* Phone Screen Image */}
                     <img
                       src={slide.image}
                       alt={slide.title}
-                      style={{
-                        imageRendering: "-webkit-optimize-contrast",
-                        WebkitBackfaceVisibility: "hidden",
-                        backfaceVisibility: "hidden",
-                      }}
-                      className="w-full h-full object-cover select-none pointer-events-none rounded-[25px]"
+                      width={941}
+                      height={2048}
+                      style={{ imageRendering: "auto" }}
+                      className="w-full h-full object-cover select-none pointer-events-none rounded-[23px]"
                       loading="eager"
-                      decoding="sync"
+                      decoding="async"
                       draggable="false"
-                    />
-
-                    {/* Translucent Glass Sheen Overlay on side cards */}
-                    <div
-                      className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/20 pointer-events-none"
-                      style={{
-                        opacity: Math.min(1, Math.max(0, (absDist - 0.2) * 1.2)),
-                        transition: isDragging
-                          ? "none"
-                          : "opacity 600ms cubic-bezier(0.22, 1, 0.36, 1)",
-                      }}
-                      aria-hidden="true"
                     />
                   </div>
                 );
