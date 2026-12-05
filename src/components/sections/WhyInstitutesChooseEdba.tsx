@@ -238,7 +238,7 @@ export default function WhyInstitutesChooseEdba() {
     <section
       id="why-edba"
       aria-labelledby="why-edba-heading"
-      className="scroll-mt-24 sm:scroll-mt-28 py-14 sm:py-20 bg-[#0B1220] border-y border-slate-800/80 relative overflow-hidden"
+      className="scroll-mt-24 sm:scroll-mt-28 py-14 sm:py-20 smart-display-tight:py-12 nest-hub:py-10 bg-[#0B1220] border-y border-slate-800/80 relative overflow-hidden"
     >
       {/* Top radial blue glow background */}
       <div
@@ -252,7 +252,7 @@ export default function WhyInstitutesChooseEdba() {
 
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 relative z-10">
         {/* Header (centered, mb-10) */}
-        <div className="text-center max-w-4xl lg:max-w-5xl mx-auto mb-8 sm:mb-12">
+        <div className="text-center max-w-4xl lg:max-w-5xl mx-auto mb-8 sm:mb-12 smart-display-tight:mb-8">
           <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider text-blue-400 bg-blue-500/10 border border-blue-500/30 mb-2.5 sm:mb-3 shadow-2xs">
             <Building2 className="w-3 h-3" aria-hidden="true" />
             Why Institutes Choose EDBA
@@ -280,7 +280,7 @@ export default function WhyInstitutesChooseEdba() {
           {/* Featured Reason Card - Fixed height container with pause-on-touch */}
           {/* Featured Reason Card - Fixed height container with automatic resume */}
           <div
-            className="relative overflow-hidden h-[460px]"
+            className="relative overflow-hidden min-h-[430px]"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={resetAutoplay}
             onTouchStart={() => setIsPaused(true)}
@@ -332,7 +332,7 @@ export default function WhyInstitutesChooseEdba() {
                     resetAutoplay();
                   }
                 }}
-                className="w-full h-[460px] rounded-[22px] border border-[#223049] bg-gradient-to-b from-[#121B30] to-[#0D1527] p-5 shadow-2xl shadow-black/40 touch-pan-y flex flex-col justify-between select-none"
+                className="w-full min-h-[430px] rounded-[22px] border border-[#223049] bg-gradient-to-b from-[#121B30] to-[#0D1527] p-5 shadow-2xl shadow-black/40 touch-pan-y flex flex-col justify-between select-none"
               >
                 {/* Header Row: Round Illustration (numbering tag removed) */}
                 <div className="flex items-center mb-3 flex-shrink-0">

@@ -1,5 +1,7 @@
 import React, { useEffect } from "react";
 import AppRoutes from "@/routes/AppRoutes";
+import SmoothScroll from "@/components/layout/SmoothScroll";
+import { scrollToSection } from "@/utils/scroll";
 
 export const App: React.FC = () => {
   useEffect(() => {
@@ -15,10 +17,7 @@ export const App: React.FC = () => {
         );
         if (targetId) {
           setTimeout(() => {
-            const el = document.getElementById(targetId);
-            if (el) {
-              el.scrollIntoView({ behavior: "smooth" });
-            }
+            scrollToSection(targetId, window.location.pathname);
           }, 120);
         }
       }
@@ -29,7 +28,11 @@ export const App: React.FC = () => {
     return () => window.removeEventListener("hashchange", cleanHash);
   }, []);
 
-  return <AppRoutes />;
+  return (
+    <SmoothScroll>
+      <AppRoutes />
+    </SmoothScroll>
+  );
 };
 
 export default App;

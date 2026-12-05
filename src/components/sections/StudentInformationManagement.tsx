@@ -88,10 +88,10 @@ export default function StudentInformationManagement() {
   return (
     <section
       id="student-management"
-      className="scroll-mt-24 sm:scroll-mt-28 py-20 sm:py-28 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden"
+      className="scroll-mt-24 sm:scroll-mt-28 py-20 sm:py-28 smart-display-tight:py-12 nest-hub:py-10 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 xl:gap-20 items-center">
 
           {/* ========================================================= */}
           {/* LEFT COLUMN: Girl Hero + Doodles + Dashboard Mockup       */}
@@ -107,7 +107,7 @@ export default function StudentInformationManagement() {
             <div className="w-full relative max-w-[580px] mx-auto">
 
               {/* --- TOP VISUAL: Smiling Schoolgirl with Lucide Doodles --- */}
-              <div className="relative w-full h-[310px] sm:h-[370px] flex justify-center items-end -mb-16 sm:-mb-20 z-10 pointer-events-none">
+              <div className="relative w-full h-[290px] sm:h-[360px] nest-hub:h-[260px] flex justify-center items-end -mb-14 sm:-mb-20 nest-hub:-mb-12 z-10 pointer-events-none">
 
                 {/* DOODLE: Flying Paper Plane with Lucide Send icon & dashed trail */}
                 <div className="absolute left-2 sm:left-6 top-3 sm:top-5 z-20 pointer-events-none select-none">
@@ -176,7 +176,7 @@ export default function StudentInformationManagement() {
                 <img
                   src={studentGirlImg}
                   alt="Student girl holding books"
-                  className="h-[280px] sm:h-[350px] w-auto object-contain object-bottom drop-shadow-[0_15px_30px_rgba(0,0,0,0.12)] select-none pointer-events-none"
+                  className="h-[260px] sm:h-[340px] nest-hub:h-[245px] w-auto object-contain object-bottom drop-shadow-[0_15px_30px_rgba(0,0,0,0.12)] select-none pointer-events-none"
                 />
               </div>
 
@@ -358,7 +358,7 @@ export default function StudentInformationManagement() {
             </p>
 
             {/* 4 Metrics in App Card Theme (matching ParentCommunicationPlatform / FeaturesGrid) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 nest-hub:mb-5 w-full">
               {metricStats.map((item, index) => {
                 const Icon = item.icon;
                 return (

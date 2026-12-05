@@ -11,7 +11,7 @@ export const HeroShowcase: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="relative w-full mx-auto select-none py-6 sm:py-8 lg:py-10">
+    <div className="relative w-full mx-auto select-none py-6 sm:py-8 lg:py-10 smart-display-tight:py-4 nest-hub:py-2">
       {/* ── Vibrant Glowing Gradient Mesh (Blue & Orange - High Opacity & Rich Saturation) ── */}
       {/* 1. Top-Right Radiant Logo Orange (#FE8021) Mesh Glow */}
       <div
@@ -32,7 +32,7 @@ export const HeroShowcase: React.FC = () => {
       />
 
       {/* ── High-Definition Crisp Showcase Stage ── */}
-      <div className="relative w-full">
+      <div className="relative w-full nest-hub:scale-[0.88] nest-hub:origin-center">
         {/* ============================================================ */}
         {/* 1. DESKTOP DISPLAY (High-Resolution Real Dashboard)          */}
         {/* ============================================================ */}
@@ -121,7 +121,7 @@ export const HeroShowcase: React.FC = () => {
           initial={{ opacity: 0, y: 30, x: 15 }}
           animate={{ opacity: 1, y: 0, x: 0 }}
           transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
-          className="absolute -bottom-6 sm:-bottom-9 lg:-bottom-11 right-0 sm:-right-4 md:-right-6 lg:-right-8 w-28 sm:w-36 md:w-44 lg:w-[185px] xl:w-[205px] z-30 pointer-events-none select-none drop-shadow-[0_25px_45px_rgba(15,23,42,0.35)]"
+          className="absolute -bottom-6 sm:-bottom-9 lg:-bottom-11 right-1 sm:-right-4 md:-right-5 lg:-right-7 w-24 xs:w-28 sm:w-36 md:w-44 lg:w-[175px] xl:w-[200px] nest-hub:w-[148px] z-30 pointer-events-none select-none drop-shadow-[0_25px_45px_rgba(15,23,42,0.35)]"
         >
           <div className="w-full h-full antialiased">
             <MobilePhoneSvg />

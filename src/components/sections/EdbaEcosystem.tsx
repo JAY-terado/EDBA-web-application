@@ -174,7 +174,7 @@ export default function EdbaEcosystem() {
       ref={sectionRef}
       id="ecosystem"
       aria-labelledby="ecosystem-heading"
-      className="scroll-mt-24 sm:scroll-mt-28 py-14 sm:py-16 bg-[#f8fafc] relative overflow-hidden border-b border-slate-200/80"
+      className="scroll-mt-24 sm:scroll-mt-28 py-14 sm:py-16 smart-display-tight:py-10 nest-hub:py-8 bg-[#f8fafc] relative overflow-hidden border-b border-slate-200/80"
       style={{
         backgroundImage:
           "radial-gradient(circle, rgba(148, 163, 184, 0.28) 1px, transparent 1px)",
@@ -193,7 +193,7 @@ export default function EdbaEcosystem() {
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-5 relative z-10">
         {/* SECTION HEADER (centered, max-w-[900px], mb-6) */}
-        <div className="text-center max-w-[900px] mx-auto mb-6">
+        <div className="text-center max-w-[900px] mx-auto mb-6 nest-hub:mb-4">
           <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200/80 mb-2.5 shadow-2xs">
             AI-Powered Education Management Software
           </span>
@@ -215,9 +215,9 @@ export default function EdbaEcosystem() {
         </div>
 
         {/* ============================================================== */}
-        {/* MOBILE UI (< 1000px): Interactive Step Carousel               */}
+        {/* MOBILE & TABLET UI (< 1000px): Interactive Step Carousel       */}
         {/* ============================================================== */}
-        <div className="block min-[1000px]:hidden">
+        <div className="block min-[1000px]:hidden max-w-2xl mx-auto">
           {/* Active Mobile Card */}
           <div
             className="relative overflow-hidden rounded-[22px] border border-slate-800 bg-gradient-to-b from-slate-900 via-slate-900 to-[#0A101D] text-white shadow-2xl shadow-slate-900/30 touch-pan-y"
@@ -374,7 +374,7 @@ export default function EdbaEcosystem() {
                   className="flex flex-col gap-3.5"
                 >
                   {/* 1. Title h3 */}
-                  <h3 className="text-[28px] font-extrabold tracking-tight leading-tight text-white">
+                  <h3 className="text-[28px] nest-hub:text-[23px] font-extrabold tracking-tight leading-tight text-white">
                     {activeModule.title}
                   </h3>
 
@@ -442,7 +442,7 @@ export default function EdbaEcosystem() {
                   tabIndex={isActive ? 0 : -1}
                   onClick={(e) => handleSelect(idx, e)}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
-                  className="group min-h-[68px] text-left flex flex-col gap-2 cursor-pointer focus:outline-hidden focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2 rounded-lg p-1.5 min-w-0 shrink transition-colors"
+                  className="group min-h-[68px] nest-hub:min-h-[56px] text-left flex flex-col gap-2 nest-hub:gap-1.5 cursor-pointer focus:outline-hidden focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2 rounded-lg p-1.5 min-w-0 shrink transition-colors"
                 >
                   {/* Indicator track: Static Dark Blue for the image in the box, static Gray for rest (not a loader) */}
                   <div className="w-full h-[3px] bg-slate-200 rounded-full overflow-hidden">

@@ -10,14 +10,20 @@ import axios, { AxiosInstance } from "axios";
 function getApiBaseUrl(): string {
   const envUrl = (
     import.meta.env.VITE_API_BASE_URL ||
-    import.meta.env.VITE_API_URL
+    import.meta.env.VITE_API_URL ||
+    ""
   ).trim();
+
+  if (!envUrl) {
+    return "";
+  }
 
   let normalized = envUrl;
 
-  // Add https protocol if missing
+  // Add https protocol if missing (default to http for localhost/private IPs)
   if (!/^https?:\/\//i.test(normalized)) {
-    normalized = `https://${normalized}`;
+    const isLocal = /^(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[0-1])\.)/i.test(normalized);
+    normalized = `${isLocal ? "http" : "https"}://${normalized}`;
   }
 
   // Handle accidental "host/port" formatting

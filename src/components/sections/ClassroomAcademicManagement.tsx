@@ -168,18 +168,18 @@ export default function ClassroomAcademicManagement() {
   return (
     <section
       id="academic-management"
-      className="py-14 sm:py-20 bg-[#fbfcfd] relative overflow-hidden border-b border-slate-100"
+      className="py-14 sm:py-20 smart-display-tight:py-12 nest-hub:py-10 bg-[#fbfcfd] relative overflow-hidden border-b border-slate-100"
     >
       <div className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-4xl lg:max-w-5xl mx-auto mb-10 sm:mb-14">
+        <div className="text-center max-w-4xl lg:max-w-5xl mx-auto mb-10 sm:mb-14 smart-display-tight:mb-8">
           <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-[#eff6ff] border border-blue-200/80 text-blue-600 text-[11px] font-semibold uppercase tracking-wider mb-2.5 shadow-2xs">
             <User className="w-3 h-3 text-blue-600" aria-hidden="true" />
             <span>CLASSROOM & ACADEMIC MANAGEMENT</span>
           </div>
 
-          <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl xl:text-[40px] leading-tight text-slate-900 tracking-tight mb-2.5 md:whitespace-nowrap">
+          <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl xl:text-[40px] leading-tight text-slate-900 tracking-tight mb-2.5 xl:whitespace-nowrap">
             Classroom & Academic{" "}
             <span className="text-[#0284c7]">
               Management Software
@@ -259,10 +259,44 @@ export default function ClassroomAcademicManagement() {
           </div>
         </div>
 
-        {/* ── DESKTOP: 8-Step Timeline with Straight Connecting Line (>= md) ── */}
-        <div className="hidden md:block overflow-x-auto pb-4 pt-1 scrollbar-none">
-          <div className="min-w-[1180px] 2xl:min-w-0">
-            <div className="grid grid-cols-8 gap-3 sm:gap-4 lg:gap-4.5 items-stretch relative">
+        {/* ── TABLET & NEST HUB: Clean 2x4 / 4x2 Responsive Grid (md to < xl) ── */}
+        <div className="hidden md:grid xl:hidden md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-4.5">
+          {steps.map((step) => {
+            const Icon = step.icon;
+            return (
+              <div
+                key={`tablet-${step.number}`}
+                className={`bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.05)] flex flex-col justify-between transition-colors ${step.colors.borderHover}`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <div
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center shadow-2xs ${step.colors.iconBg} ${step.colors.iconColor}`}
+                    >
+                      <Icon className="w-4.5 h-4.5" />
+                    </div>
+                    <span
+                      className={`w-7 h-7 rounded-full ${step.colors.nodeBg} text-white font-bold text-xs flex items-center justify-center shadow-sm`}
+                    >
+                      {step.number}
+                    </span>
+                  </div>
+                  <h3 className="font-display font-bold text-slate-900 text-[15px] leading-snug mb-1.5">
+                    {step.title}
+                  </h3>
+                </div>
+                <p className="text-slate-500 text-xs leading-relaxed font-normal">
+                  {step.desc}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* ── DESKTOP & NEST HUB MAX: 8-Step Horizontal Timeline (>= xl) ── */}
+        <div className="hidden xl:block pb-4 pt-1">
+          <div className="w-full">
+            <div className="grid grid-cols-8 gap-3.5 2xl:gap-4.5 items-stretch relative">
               
               {/* Continuous Horizontal Straight Line behind the nodes matching each node's exact color */}
               <div

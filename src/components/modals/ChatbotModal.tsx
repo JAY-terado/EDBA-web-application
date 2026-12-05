@@ -732,6 +732,8 @@ export const ChatbotModal: React.FC = () => {
       );
 
       if (isLeadTrigger) {
+        setFormSubmitted(false);
+        setFormError("");
         const leadMsg: ChatMessage = {
           id: `bot-lead-${Date.now()}`,
           sender: "bot",
@@ -850,6 +852,8 @@ export const ChatbotModal: React.FC = () => {
       const match = analyzeAndFindBestMatch(query);
 
       if (match.isLeadTrigger) {
+        setFormSubmitted(false);
+        setFormError("");
         const leadMsg: ChatMessage = {
           id: `bot-lead-${Date.now()}`,
           sender: "bot",
@@ -883,7 +887,7 @@ export const ChatbotModal: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label="EDBA Chatbot Assistant"
-          className="fixed bottom-[92px] right-3 sm:bottom-[106px] sm:right-6 z-[100] flex flex-col items-end pointer-events-auto select-none"
+          className="fixed bottom-[84px] right-3 sm:bottom-[104px] sm:right-6 nest-hub:bottom-[86px] z-[100] flex flex-col items-end pointer-events-auto select-none"
         >
           {/* Subtle Mobile Backdrop */}
           <motion.div
@@ -970,7 +974,8 @@ export const ChatbotModal: React.FC = () => {
             }}
             style={{ transformOrigin: "bottom right" }}
             onWheel={(e) => e.stopPropagation()}
-            className="w-[calc(100vw-24px)] xs:w-[390px] sm:w-[410px] md:w-[430px] h-[540px] sm:h-[580px] max-h-[calc(100dvh-115px)] bg-white rounded-3xl rounded-br-lg shadow-[0_25px_70px_rgba(15,23,42,0.25)] border border-blue-100 flex flex-col overflow-hidden relative select-auto overscroll-contain"
+            data-lenis-prevent
+            className="w-[calc(100vw-24px)] xs:w-[376px] sm:w-[410px] md:w-[430px] h-[540px] sm:h-[580px] max-h-[calc(100dvh-110px)] smart-display-tight:max-h-[calc(100dvh-136px)] nest-hub:max-h-[calc(100dvh-146px)] bg-white rounded-3xl rounded-br-lg shadow-[0_25px_70px_rgba(15,23,42,0.25)] border border-blue-100 flex flex-col overflow-hidden relative select-auto overscroll-contain"
           >
             {/* ── TOP HEADER (Minimal & Ultra-Premium Thinking Box Header) ── */}
             <div className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between shadow-xs flex-shrink-0">
@@ -1129,6 +1134,7 @@ export const ChatbotModal: React.FC = () => {
             <div
               ref={chatContainerRef}
               onWheel={(e) => e.stopPropagation()}
+              data-lenis-prevent
               className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-4 bg-slate-50/70 text-sm"
             >
               {messages.map((msg) => (

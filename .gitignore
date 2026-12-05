@@ -1,7 +1,8 @@
 # =============================================================================
 # Dependencies
 # =============================================================================
-/node_modules
+node_modules/
+**/node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -11,32 +12,42 @@
 !.yarn/versions
 
 # =============================================================================
-# Production Builds & Output
+# Backend & Local-Only Folders (Not pushed to GitHub / Vercel)
+# =============================================================================
+EDBA Backend/
+demo-request-lambda*/
+
+# =============================================================================
+# Production Builds, Vite & Hosting Output
 # =============================================================================
 /dist
+/dist-ssr
 /build
 /out
-/.next/
 /.vercel
+/.vite
 /.npm-cache
+*.zip
+*.tar.gz
 
 # =============================================================================
 # Testing & Coverage
 # =============================================================================
 /coverage
+/.nyc_output
 
 # =============================================================================
-# Environment & Secret Files
+# Environment, Secrets & Database Files
 # =============================================================================
 .env
 .env.*
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+!.env.example
 *.pem
 *.key
 *.cert
+*.crt
+/dump
+*.bson
 
 # =============================================================================
 # Markdown & Documentation (Not needed on live production website)
@@ -49,6 +60,8 @@
 # AI Assistant, Agent Skills & Design System Files
 # =============================================================================
 .agents/
+.claude/
+.gemini/
 skills-lock.json
 design-system/
 APP_UI_UX_CONTEXT.md
@@ -57,7 +70,6 @@ APP_UI_UX_CONTEXT.md
 # TypeScript & Build Caches
 # =============================================================================
 *.tsbuildinfo
-next-env.d.ts
 /.cache
 
 # =============================================================================
@@ -68,6 +80,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+logs/
 
 # =============================================================================
 # OS & Editor Files

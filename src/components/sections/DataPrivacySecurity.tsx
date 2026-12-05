@@ -54,7 +54,7 @@ export default function DataPrivacySecurity() {
   return (
     <section
       id="data-privacy"
-      className="py-20 sm:py-28 bg-[#111827] relative overflow-hidden"
+      className="py-20 sm:py-28 smart-display-tight:py-12 nest-hub:py-10 bg-[#111827] relative overflow-hidden"
     >
       {/* Ambient glows */}
       <div className="absolute top-0 right-0 h-96 w-96 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
@@ -69,13 +69,13 @@ export default function DataPrivacySecurity() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-5xl xl:max-w-[1160px] mx-auto mb-14"
+          className="text-center max-w-5xl xl:max-w-[1160px] mx-auto mb-10 sm:mb-14 smart-display-tight:mb-8"
         >
           <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider text-blue-400 bg-blue-500/10 border border-blue-500/30 mb-3 sm:mb-4 shadow-2xs">
             <ShieldCheck className="w-3 h-3" aria-hidden="true" />
             Data Privacy & Security
           </span>
-          <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl xl:text-[42px] leading-tight text-white tracking-tight mb-4 whitespace-normal lg:whitespace-nowrap">
+          <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl xl:text-[42px] leading-tight text-white tracking-tight mb-4 whitespace-normal xl:whitespace-nowrap">
             Protecting Institutional Data.{" "}
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-400">
               Building Digital Trust.
@@ -135,7 +135,7 @@ export default function DataPrivacySecurity() {
           transition={{ delay: 0.3 }}
           className="mt-12 sm:mt-14 text-center px-4"
         >
-          <p className="text-gray-300 text-sm sm:text-base font-medium tracking-tight max-w-5xl mx-auto md:whitespace-nowrap">
+          <p className="text-gray-300 text-sm sm:text-base font-medium tracking-tight max-w-5xl mx-auto lg:whitespace-nowrap">
             EDBA — Empowering education through responsible data management, controlled access, and digital trust.
           </p>
         </motion.div>

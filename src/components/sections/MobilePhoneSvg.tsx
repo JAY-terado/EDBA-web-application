@@ -1,5 +1,6 @@
 import React from "react";
-import phoneScreenImg from "@/assets/screens/s4img4-upscaled.webp";
+
+const PHONE_SCREEN_IMG = "/Edba_Screens_WebP/Edba_Home.webp";
 
 interface MobilePhoneSvgProps {
   className?: string;
@@ -20,9 +21,9 @@ export const MobilePhoneSvg: React.FC<MobilePhoneSvgProps> = ({ className = "" }
       <div className="absolute -right-[3px] top-20 sm:top-24 w-[3px] h-10 sm:h-12 bg-[#2a2b2e] rounded-r-sm" />
 
       {/* Screen Area with Authentic 4K App Screen */}
-      <div className="relative rounded-[26px] sm:rounded-[29px] overflow-hidden bg-black aspect-[922/2048]">
+      <div className="relative rounded-[26px] sm:rounded-[29px] overflow-hidden bg-black aspect-[941/2048]">
         <img
-          src={phoneScreenImg}
+          src={PHONE_SCREEN_IMG}
           alt="EDBA Student App"
           className="w-full h-full object-cover block"
           loading="eager"

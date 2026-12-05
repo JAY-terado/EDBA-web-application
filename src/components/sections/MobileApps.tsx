@@ -2,11 +2,11 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Smartphone, Star } from "lucide-react";
 
-import dashboardImg from "@/assets/screens/dashboard.webp";
-import circularsImg from "@/assets/screens/circulars.webp";
-import attendanceImg from "@/assets/screens/attendance.webp";
-import assistantImg from "@/assets/screens/assistant.webp";
-import classwallImg from "@/assets/screens/classwall.webp";
+const dashboardImg = "/Edba_Screens_WebP/Edba_Home.webp";
+const circularsImg = "/Edba_Screens_WebP/Edba_Circulars.webp";
+const attendanceImg = "/Edba_Screens_WebP/Edba_Attendance.webp";
+const assistantImg = "/Edba_Screens_WebP/Edba_Chatbot.webp";
+const classwallImg = "/Edba_Screens_WebP/Edba_Class_Wall.webp";
 
 const IOS_URL = "https://apps.apple.com/in/app/edba/id6747445951";
 const ANDROID_URL = "https://play.google.com/store/apps/details?id=com.edba.app";

@@ -20,6 +20,12 @@ export default defineConfig({
     host: "0.0.0.0",
     cors: true,
     allowedHosts: true,
+    proxy: {
+      "/v1": {
+        target: "http://localhost:3100",
+        changeOrigin: true,
+      },
+    },
   },
   preview: {
     port: 3000,

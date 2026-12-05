@@ -377,7 +377,7 @@ export default function DemoModal() {
             className="modal-container relative w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-[0_30px_90px_-15px_rgba(0,0,0,0.55)] flex flex-col lg:flex-row border-0 max-h-[94vh] sm:max-h-[92vh] modal-nest-hub"
           >
             {/* ── Left panel ── */}
-            <div className="hidden lg:flex lg:w-[42%] flex-col justify-between p-6 xl:p-10 bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 text-white relative overflow-y-auto modal-left-nest-hub lg:rounded-l-3xl">
+            <div data-lenis-prevent className="hidden lg:flex lg:w-[42%] flex-col justify-between p-6 xl:p-10 bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 text-white relative overflow-y-auto modal-left-nest-hub lg:rounded-l-3xl">
               {/* Decorative blobs */}
               <div className="absolute -top-16 -left-16 h-48 w-48 bg-white/10 rounded-full blur-3xl pointer-events-none" />
               <div className="absolute bottom-0 right-0 h-64 w-64 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none" />
@@ -445,7 +445,7 @@ export default function DemoModal() {
               </div>
 
               {/* Form body / Success */}
-              <div className="flex-1 overflow-y-auto">
+              <div data-lenis-prevent className="flex-1 overflow-y-auto">
                 <AnimatePresence mode="wait">
                   {isSuccess ? (
                     <motion.div

@@ -166,6 +166,7 @@ export default function AiAssistant() {
               {/* Chat Thread */}
               <div 
                 ref={chatContainerRef}
+                data-lenis-prevent
                 className="h-[340px] sm:h-[400px] overflow-y-auto pr-2 flex flex-col gap-5 sm:gap-6 scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-transparent"
               >
                 {sampleQueries.map((query, i) => {

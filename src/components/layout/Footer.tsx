@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ChevronUp } from "lucide-react";
-import { scrollToSection } from "@/utils/scroll";
+import { scrollToSection, scrollToTop as smoothScrollToTop } from "@/utils/scroll";
 
 export default function Footer() {
   const location = useLocation();
@@ -23,7 +23,7 @@ export default function Footer() {
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    smoothScrollToTop();
   };
 
   return (
@@ -285,7 +285,7 @@ export default function Footer() {
 </div>
 
         {/* ================= BOTTOM BAR (Legal, Copyright & Scroll to Top) ================= */}
-        <div className="mt-16 sm:mt-24 lg:mt-28 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-[13px] text-slate-400 font-normal">
+        <div className="mt-12 sm:mt-16 lg:mt-20 pt-8 pr-16 sm:pr-24 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-[13px] text-slate-400 font-normal">
           {/* Legal Links */}
           <div className="flex flex-wrap items-center gap-6 sm:gap-8">
             <Link
@@ -316,11 +316,11 @@ export default function Footer() {
 
       </div>
 
-      {/* Floating Scroll to Top Chevron (matching reference placement in bottom right) */}
+      {/* Scroll to Top Chevron positioned clear of the floating chatbot mascot */}
       <button
         type="button"
         onClick={scrollToTop}
-        className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 p-2 rounded-full text-slate-400 hover:text-white bg-[#0d1c32]/80 hover:bg-[#132845] active:scale-90 border border-slate-700/60 transition-all duration-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 shadow-md"
+        className="absolute bottom-20 right-4 sm:bottom-8 sm:right-28 p-2 rounded-full text-slate-400 hover:text-white bg-[#0d1c32]/80 hover:bg-[#132845] active:scale-90 border border-slate-700/60 transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 shadow-md"
         aria-label="Scroll to top"
         title="Scroll to top"
       >

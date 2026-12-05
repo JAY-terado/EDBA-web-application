@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import { scrollToTop } from "@/utils/scroll";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -21,6 +22,7 @@ import {
 import Footer from "@/components/layout/Footer";
 import FloatingCta from "@/components/layout/FloatingCta";
 import DemoModal from "@/components/modals/DemoModal";
+import ChatbotModal from "@/components/modals/ChatbotModal";
 
 interface FaqItem {
   id: number;
@@ -144,7 +146,7 @@ export const FaqPage: React.FC = () => {
   const [openIds, setOpenIds] = useState<number[]>([1]); // Only 1st box open by default
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    scrollToTop(true);
   }, []);
 
   const handleOpenDemo = () => {
@@ -459,9 +461,10 @@ export const FaqPage: React.FC = () => {
       {/* Complete Footer */}
       <Footer />
 
-      {/* Floating Robo mascot and Demo Modal */}
+      {/* Floating Robo mascot, Chatbot, and Demo Modal */}
       <FloatingCta />
       <DemoModal />
+      <ChatbotModal />
     </div>
   );
 };

@@ -37,7 +37,7 @@ export const Hero: React.FC = () => {
             {/* Badge */}
             <motion.div
               variants={itemVariants}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-50/90 border border-blue-200/80 mb-4 sm:mb-5 shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-50/90 border border-blue-200/80 mb-4 sm:mb-5 nest-hub:mb-3 shadow-2xs"
             >
               <Sparkles className="h-3 w-3 text-cyan-600" aria-hidden="true" />
               <span>AI-Powered Education Management</span>
@@ -46,7 +46,7 @@ export const Hero: React.FC = () => {
             {/* Hero Heading */}
             <motion.h1
               variants={itemVariants}
-              className="font-display font-black text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight leading-[1.1] text-slate-900 mb-5"
+              className="font-display font-black text-3xl xs:text-4xl sm:text-5xl lg:text-[3.5rem] smart-display-tight:lg:text-[2.85rem] nest-hub:lg:text-[2.35rem] tracking-tight leading-[1.1] text-slate-900 mb-5 nest-hub:mb-3"
             >
               Run Your Entire Institution from{" "}
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-sky-600 to-cyan-500">
@@ -57,7 +57,7 @@ export const Hero: React.FC = () => {
             {/* Body paragraph */}
             <motion.p
               variants={itemVariants}
-              className="text-slate-600 text-base sm:text-lg font-normal leading-relaxed mb-4 max-w-xl"
+              className="text-slate-600 text-base sm:text-lg nest-hub:text-sm font-normal leading-relaxed mb-4 nest-hub:mb-2.5 max-w-xl"
             >
               EDBA simplifies institutional operations, connects people and processes, and empowers educational institutions to grow with smarter, seamless, and future-ready digital solutions.
             </motion.p>
@@ -65,7 +65,7 @@ export const Hero: React.FC = () => {
             {/* Tagline */}
             <motion.p
               variants={itemVariants}
-              className="text-slate-700 font-semibold text-sm sm:text-base leading-snug mb-8 max-w-xl"
+              className="text-slate-700 font-semibold text-sm sm:text-base nest-hub:text-[13px] leading-snug mb-8 smart-display-tight:mb-5 nest-hub:mb-4 max-w-xl"
             >
               Built for education. Designed for simplicity. Ready to grow with your institution.
             </motion.p>

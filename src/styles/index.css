@@ -12,7 +12,11 @@
   --ease-apple-spring: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@custom-variant smart-display-tight (@media (max-height: 820px) and (min-width: 900px) and (orientation: landscape));
+@custom-variant nest-hub (@media (max-height: 680px) and (min-width: 900px) and (orientation: landscape));
+
 @theme {
+  --breakpoint-xs: 24rem;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", system-ui, sans-serif;
 
@@ -37,7 +41,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
 }
@@ -170,36 +173,79 @@ a[role="button"]:active,
    (Mobile, Tablets, Nest Hub & Nest Hub Max Smart Displays)
    ---------------------------------------------------- */
 
-/* Google Nest Hub (1024x600 landscape) & Nest Hub Max (1280x800 landscape) */
-@media (max-height: 720px) and (orientation: landscape) {
+/* Google Nest Hub Max (1280x800 landscape) & short-viewport smart displays */
+@media (max-height: 820px) and (min-width: 900px) and (orientation: landscape) {
   .hero-compact {
     padding-top: 5.25rem !important;
-    padding-bottom: 2.5rem !important;
+    padding-bottom: 2.25rem !important;
   }
   .smart-display-tight {
-    padding-top: 2.75rem !important;
-    padding-bottom: 2.75rem !important;
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
   }
   .stage-nest-hub {
-    min-height: 380px !important;
+    min-height: 410px !important;
   }
   .stage-nest-hub-card {
-    min-height: 380px !important;
-    padding: 1.5rem !important;
+    min-height: 390px !important;
+    padding: 1.75rem !important;
   }
   .stage-carousel-nest-hub {
-    height: 480px !important;
+    height: 500px !important;
   }
   .phone-frame-nest-hub {
-    transform: scale(0.82) !important;
-    transform-origin: center center !important;
+    transform: scale(0.84) !important;
+    transform-origin: bottom center !important;
   }
   .modal-nest-hub {
-    max-height: 96vh !important;
+    max-height: 94dvh !important;
   }
   .modal-left-nest-hub {
     padding: 1.5rem !important;
   }
+  .journey-sticky-card {
+    top: 80px !important;
+  }
+}
+
+/* Google Nest Hub (1024x600 landscape) ultra-compact vertical fit */
+@media (max-height: 680px) and (min-width: 900px) and (orientation: landscape) {
+  .hero-compact {
+    padding-top: 4.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+  .smart-display-tight {
+    padding-top: 2.25rem !important;
+    padding-bottom: 2.25rem !important;
+  }
+  .stage-nest-hub {
+    min-height: 340px !important;
+  }
+  .stage-nest-hub-card {
+    min-height: 320px !important;
+    padding: 1.5rem !important;
+  }
+  .stage-carousel-nest-hub {
+    height: 410px !important;
+  }
+  .phone-frame-nest-hub {
+    transform: scale(0.72) !important;
+    transform-origin: bottom center !important;
+  }
+  .modal-nest-hub {
+    max-height: 95dvh !important;
+  }
+  .modal-left-nest-hub {
+    padding: 1.25rem !important;
+  }
+  .journey-sticky-card {
+    top: 72px !important;
+  }
+}
+
+/* Mobile & Portrait Tablet sticky journey card offset */
+.journey-sticky-card {
+  top: clamp(76px, 11vh, 108px);
 }
 
 

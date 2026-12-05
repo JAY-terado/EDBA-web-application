@@ -1,10 +1,11 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { scrollToTop } from "@/utils/scroll";
 
 export const PrivacyPage: React.FC = () => {
   useEffect(() => {
-    window.scrollTo(0, 0);
+    scrollToTop(true);
   }, []);
 
   return (

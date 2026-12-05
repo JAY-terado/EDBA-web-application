@@ -49,7 +49,7 @@ export default function TrustedInstitutions() {
   return (
     <section
       id="our-clients"
-      className="scroll-mt-24 sm:scroll-mt-28 py-16 sm:py-24 bg-white border-b border-slate-200/80 overflow-x-clip relative"
+      className="scroll-mt-24 sm:scroll-mt-28 py-16 sm:py-24 smart-display-tight:py-12 nest-hub:py-10 bg-white border-b border-slate-200/80 overflow-x-clip relative"
     >
       {/* Ambient glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-40 bg-gradient-to-b from-blue-400/8 to-transparent blur-3xl pointer-events-none" />
@@ -62,7 +62,7 @@ export default function TrustedInstitutions() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-4xl lg:max-w-5xl mx-auto mb-10 sm:mb-14"
+          className="text-center max-w-4xl lg:max-w-5xl mx-auto mb-10 sm:mb-14 smart-display-tight:mb-8"
         >
           <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200/70 mb-3 sm:mb-4 shadow-2xs">
             <Building2 className="w-3 h-3" aria-hidden="true" />
@@ -80,7 +80,7 @@ export default function TrustedInstitutions() {
         </motion.div>
 
         {/* Stats Row */}
-        <div className="grid grid-cols-3 divide-x divide-slate-200/70 max-w-2xl mx-auto mb-10 sm:mb-14">
+        <div className="grid grid-cols-3 divide-x divide-slate-200/70 max-w-2xl mx-auto mb-10 sm:mb-14 smart-display-tight:mb-8">
           {[
             { val: "100+", label: "Institutions" },
             { val: "1.2M+", label: "Students Managed" },

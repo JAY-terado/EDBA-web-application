@@ -12,13 +12,6 @@ import {
   Calendar,
 } from "lucide-react";
 
-import s4img1 from "@/assets/screens/s4img1-upscaled.webp";
-import s4img2 from "@/assets/screens/s4img2-upscaled.webp";
-import s4img3 from "@/assets/screens/s4img3-upscaled.webp";
-import s4img4 from "@/assets/screens/s4img4-upscaled.webp";
-import s4img5 from "@/assets/screens/s4img5-upscaled.webp";
-import s4img6 from "@/assets/screens/s4img6-upscaled.webp";
-
 interface SlideItem {
   id: number;
   title: string;
@@ -35,7 +28,7 @@ const SLIDES_DATA: SlideItem[] = [
     title: "Student & Parent Hub",
     category: "Overview",
     tag: "Quick Actions",
-    image: s4img4,
+    image: "/Edba_Screens_WebP/Edba_Home.webp",
     icon: LayoutDashboard,
     description: "Daily timetable, notices, homework, leave requests and fee status in a unified dashboard.",
   },
@@ -44,7 +37,7 @@ const SLIDES_DATA: SlideItem[] = [
     title: "Class Wall & Curriculum",
     category: "Academics",
     tag: "Subjects & Progress",
-    image: s4img1,
+    image: "/Edba_Screens_WebP/Edba_Class_Wall.webp",
     icon: BookOpen,
     description: "Interactive chapter tracking, assigned educators, syllabus breakdown and study material.",
   },
@@ -53,7 +46,7 @@ const SLIDES_DATA: SlideItem[] = [
     title: "Smart Attendance Tracking",
     category: "Attendance",
     tag: "Calendar View",
-    image: s4img2,
+    image: "/Edba_Screens_WebP/Edba_Attendance.webp",
     icon: CalendarCheck,
     description: "Monthly calendar view with presence analytics, absent alerts, and instant leave requests.",
   },
@@ -62,7 +55,7 @@ const SLIDES_DATA: SlideItem[] = [
     title: "EDBA AI Assistant",
     category: "AI Doubts",
     tag: "24/7 Tutor",
-    image: s4img3,
+    image: "/Edba_Screens_WebP/Edba_Chatbot.webp",
     icon: Bot,
     description: "Instant doubt resolution, concept explanations, and personalized revision on demand.",
   },
@@ -71,7 +64,7 @@ const SLIDES_DATA: SlideItem[] = [
     title: "Institutional Circulars & Notices",
     category: "Notices",
     tag: "Official Updates",
-    image: s4img5,
+    image: "/Edba_Screens_WebP/Edba_Circulars.webp",
     icon: Bell,
     description: "Timely circulars, PTM alerts, fee payment tracking, and downloadable academic files.",
   },
@@ -80,7 +73,7 @@ const SLIDES_DATA: SlideItem[] = [
     title: "Campus Events & Activities",
     category: "Events",
     tag: "School Life",
-    image: s4img6,
+    image: "/Edba_Screens_WebP/Edba_Event_Details.webp",
     icon: Calendar,
     description: "Upcoming sports meets, annual exhibitions, venue details, and shared campus highlights.",
   },
@@ -103,7 +96,7 @@ export default function EducationManagementPlatform() {
   const [isHovered, setIsHovered] = useState(false);
 
   const CARD_WIDTH = 286;
-  const CARD_HEIGHT = 636; // Exact integer dimensions matching 2.221 aspect ratio and zero subpixel blur
+  const CARD_HEIGHT = 622; // Exact integer dimensions matching 941x2048 aspect ratio and zero subpixel blur
   const TOTAL_SLIDES = SLIDES_DATA.length;
   const DRAG_SENSITIVITY = 200; // pixels of drag per slide
 
@@ -234,7 +227,7 @@ export default function EducationManagementPlatform() {
   return (
     <section
       id="platform"
-      className="scroll-mt-28 pt-8 pb-10 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 bg-gradient-to-b from-[#f8fafc] via-white to-[#f8fafc] border-b border-slate-200/80 overflow-hidden relative select-none"
+      className="scroll-mt-28 pt-10 pb-12 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 smart-display-tight:py-10 nest-hub:py-8 bg-gradient-to-b from-[#f8fafc] via-white to-[#f8fafc] border-b border-slate-200/80 overflow-hidden relative select-none"
     >
       {/* Ambient background lighting */}
       <div
@@ -247,7 +240,7 @@ export default function EducationManagementPlatform() {
         {/* ========================================================= */}
         {/* SECTION HEADER                                            */}
         {/* ========================================================= */}
-        <div className="text-center max-w-3xl lg:max-w-4xl mx-auto mb-4 sm:mb-8">
+        <div className="text-center max-w-3xl lg:max-w-4xl mx-auto mb-4 sm:mb-8 nest-hub:mb-3">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -280,7 +273,7 @@ export default function EducationManagementPlatform() {
         {/* 3D CIRCULAR CAROUSEL & STATIONARY IPHONE STAGE            */}
         {/* ========================================================= */}
         <div
-          className="relative w-full max-w-[1280px] mx-auto h-[550px] xs:h-[580px] sm:h-[610px] lg:h-[650px] flex items-center justify-center overflow-hidden cursor-hand-grab active:cursor-hand-grabbing select-none"
+          className="relative w-full max-w-[1280px] mx-auto h-[480px] xs:h-[520px] sm:h-[590px] lg:h-[640px] stage-carousel-nest-hub flex items-center justify-center overflow-hidden cursor-hand-grab active:cursor-hand-grabbing select-none"
           style={{ perspective: "1200px", touchAction: "pan-y", cursor: isDragging ? DRAG_GRABBING_CURSOR : DRAG_GRAB_CURSOR }}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
@@ -299,7 +292,7 @@ export default function EducationManagementPlatform() {
 
 
           {/* Scalable Container for 3D Stage, Stationary Frame & Cards */}
-          <div className="relative w-full h-full flex items-end justify-center scale-[0.69] xs:scale-[0.73] sm:scale-[0.78] lg:scale-[0.84] origin-bottom transition-transform duration-300">
+          <div className="relative w-full h-full flex items-end justify-center scale-[0.62] xs:scale-[0.68] sm:scale-[0.78] lg:scale-[0.84] phone-frame-nest-hub origin-bottom transition-transform duration-300">
 
             {/* ========================================================= */}
             {/* 3D CYLINDRICAL STAGE / PEDESTAL (Lowest Layer: zIndex: 1)  */}
@@ -556,7 +549,7 @@ export default function EducationManagementPlatform() {
                         WebkitBackfaceVisibility: "hidden",
                         backfaceVisibility: "hidden",
                       }}
-                      className="w-full h-full object-fill select-none pointer-events-none rounded-[25px]"
+                      className="w-full h-full object-cover select-none pointer-events-none rounded-[25px]"
                       loading="eager"
                       decoding="sync"
                       draggable="false"
@@ -593,7 +586,7 @@ export default function EducationManagementPlatform() {
         {/* ========================================================= */}
         {/* INTERACTIVE CONTROLS & PRIMARY CALL TO ACTION             */}
         {/* ========================================================= */}
-        <div className="mt-6 sm:mt-8 flex flex-col items-center text-center">
+        <div className="mt-5 sm:mt-8 nest-hub:mt-4 flex flex-col items-center text-center">
           {/* Interactive Screen Category Selector Pills - Stable fixed layout to prevent badge jumping */}
           <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center justify-center gap-1.5 sm:gap-2 w-full max-w-sm sm:max-w-xl mx-auto mb-4 px-2">
             {SLIDES_DATA.map((slide, idx) => {
