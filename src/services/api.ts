@@ -1,45 +1,61 @@
 import axios, { AxiosInstance } from "axios";
 
+const PRIMARY_SUBMIT_PATH = "/v1/demo/public/submit";
+const ALTERNATIVE_SUBMIT_PATH = "/v1/demo-requests/public/submit";
+
 /**
- * Resolve and normalize the API base URL from Vite environment variables.
- * Handles formats like:
- * - "http://192.168.68.103:3010"
- * - "192.168.68.103/3010" -> "http://192.168.68.103:3010"
- * - "192.168.68.103:3010" -> "http://192.168.68.103:3010"
+ * Safely normalize an API base URL from Vite environment variables.
+ * Never throws when env vars are missing, empty, quoted, or formatted without a scheme.
  */
-function getApiBaseUrl(): string {
-  const envUrl = (
-    import.meta.env.VITE_API_BASE_URL ||
-    import.meta.env.VITE_API_URL ||
-    ""
-  ).trim();
+export function normalizeApiBaseUrl(rawUrl?: string): string {
+  if (typeof rawUrl !== "string") return "";
 
-  if (!envUrl) {
-    return "";
-  }
+  // Trim whitespace and accidental wrapping quotes from .env values
+  let normalized = rawUrl.trim().replace(/^['"]+|['"]+$/g, "").trim();
+  if (!normalized) return "";
 
-  let normalized = envUrl;
+  // Fix accidental "host/port" formatting (e.g. "192.168.1.10/3010" -> "192.168.1.10:3010")
+  normalized = normalized.replace(
+    /(\d+\.\d+\.\d+\.\d+)\/(\d{2,5})($|\/.*)/,
+    "$1:$2$3"
+  );
 
-  // Add https protocol if missing (default to http for localhost/private IPs)
+  // Add protocol if missing (http for local/private hosts, https for public domains)
   if (!/^https?:\/\//i.test(normalized)) {
-    const isLocal = /^(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[0-1])\.)/i.test(normalized);
-    normalized = `${isLocal ? "http" : "https"}://${normalized}`;
+    const isLocalHost =
+      /^(localhost|127\.0\.0\.1|0\.0\.0\.0|192\.168\.|10\.|172\.(1[6-9]|2\d|3[0-1])\.)/i.test(
+        normalized
+      );
+    normalized = `${isLocalHost ? "http" : "https"}://${normalized}`;
   }
-
-  // Handle accidental "host/port" formatting
-  normalized = normalized.replace(/(\d+\.\d+\.\d+\.\d+)\/(\d{2,5})($|\/.*)/, "$1:$2$3");
 
   // Remove trailing slashes
-  return normalized.replace(/\/+$/, "");
+  normalized = normalized.replace(/\/+$/, "");
+
+  // Avoid duplicate "/v1/v1" if the configured base URL already ends with "/v1"
+  normalized = normalized.replace(/\/v1$/i, "");
+
+  return normalized;
+}
+
+/**
+ * Resolve the API base URL dynamically from Vite env vars (`VITE_API_BASE_URL` or `VITE_API_URL`).
+ */
+export function getApiBaseUrl(): string {
+  const raw =
+    import.meta.env.VITE_API_BASE_URL ||
+    import.meta.env.VITE_API_URL ||
+    "";
+  return normalizeApiBaseUrl(raw);
 }
 
 export const API_BASE_URL = getApiBaseUrl();
 
 /**
- * Configured Axios instance with standard headers, timeout, and base URL
+ * Configured Axios instance driven by `.env` (`VITE_API_BASE_URL` / `VITE_API_URL`).
  */
 export const apiClient: AxiosInstance = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: API_BASE_URL || undefined,
   timeout: 15000,
   headers: {
     "Content-Type": "application/json",
@@ -78,12 +94,22 @@ export interface DemoApiResponse {
   data?: DemoResponseData;
 }
 
+const isValidDemoApiResponse = (payload: unknown): payload is DemoApiResponse => {
+  return (
+    Boolean(payload) &&
+    typeof payload === "object" &&
+    "errCode" in (payload as Record<string, unknown>)
+  );
+};
+
 /**
- * Submit demo request with automatic fallback between primary and alternative endpoints.
- * Primary: /v1/demo/public/submit
- * Alternative: /v1/demo-requests/public/submit
+ * Submit demo request using the configured `.env` base URL,
+ * with fallback between primary and alternative endpoints and safe error handling
+ * if the env URL is missing or points to a full submit endpoint.
  */
-export async function submitDemoRequest(payload: DemoRequestBody): Promise<DemoApiResponse> {
+export async function submitDemoRequest(
+  payload: DemoRequestBody
+): Promise<DemoApiResponse> {
   const body: DemoRequestBody = {
     fullName: payload.fullName.trim(),
     contactNumber: payload.contactNumber.trim(),
@@ -91,38 +117,87 @@ export async function submitDemoRequest(payload: DemoRequestBody): Promise<DemoA
     instituteName: payload.instituteName.trim(),
   };
 
-  if (typeof payload.numberOfStudents === "number" && !isNaN(payload.numberOfStudents)) {
+  if (
+    typeof payload.numberOfStudents === "number" &&
+    !isNaN(payload.numberOfStudents)
+  ) {
     body.numberOfStudents = payload.numberOfStudents;
   }
-  if (typeof payload.numberOfEmployees === "number" && !isNaN(payload.numberOfEmployees)) {
+  if (
+    typeof payload.numberOfEmployees === "number" &&
+    !isNaN(payload.numberOfEmployees)
+  ) {
     body.numberOfEmployees = payload.numberOfEmployees;
   }
   if (payload.instituteAddress && payload.instituteAddress.trim()) {
     body.instituteAddress = payload.instituteAddress.trim();
   }
 
-  const primaryEndpoint = "/v1/demo/public/submit";
-  const alternativeEndpoint = "/v1/demo-requests/public/submit";
+  const baseUrl = getApiBaseUrl();
+
+  if (!baseUrl) {
+    return {
+      errCode: 1,
+      errMsg:
+        "API base URL is not configured. Set VITE_API_BASE_URL in your environment.",
+    };
+  }
+
+  // If the env URL already points directly to a full /submit endpoint, post directly to it
+  const isFullSubmitUrl = /\/submit$/i.test(baseUrl);
+  const client = axios.create({
+    baseURL: isFullSubmitUrl ? undefined : baseUrl,
+    timeout: 15000,
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+
+  const primaryEndpoint = isFullSubmitUrl ? baseUrl : PRIMARY_SUBMIT_PATH;
 
   try {
-    const res = await apiClient.post<DemoApiResponse>(primaryEndpoint, body);
+    const res = await client.post<DemoApiResponse>(primaryEndpoint, body);
+    if (!isValidDemoApiResponse(res.data)) {
+      return {
+        errCode: 1,
+        errMsg:
+          "Unexpected response from demo API. Please verify VITE_API_BASE_URL.",
+      };
+    }
     return res.data;
   } catch (err: unknown) {
-    // If endpoint returned 404, try alternative endpoint
-    if (axios.isAxiosError(err) && err.response?.status === 404) {
+    // If primary route returned 404 on a base URL, try alternative endpoint
+    if (
+      !isFullSubmitUrl &&
+      axios.isAxiosError(err) &&
+      err.response?.status === 404
+    ) {
       try {
-        const altRes = await apiClient.post<DemoApiResponse>(alternativeEndpoint, body);
+        const altRes = await client.post<DemoApiResponse>(
+          ALTERNATIVE_SUBMIT_PATH,
+          body
+        );
+        if (!isValidDemoApiResponse(altRes.data)) {
+          return {
+            errCode: 1,
+            errMsg:
+              "Unexpected response from demo API. Please verify VITE_API_BASE_URL.",
+          };
+        }
         return altRes.data;
       } catch (altErr: unknown) {
-        if (axios.isAxiosError(altErr) && altErr.response?.data) {
-          return altErr.response.data as DemoApiResponse;
+        if (
+          axios.isAxiosError(altErr) &&
+          isValidDemoApiResponse(altErr.response?.data)
+        ) {
+          return altErr.response.data;
         }
         throw altErr;
       }
     }
 
-    if (axios.isAxiosError(err) && err.response?.data) {
-      return err.response.data as DemoApiResponse;
+    if (axios.isAxiosError(err) && isValidDemoApiResponse(err.response?.data)) {
+      return err.response.data;
     }
 
     throw err;

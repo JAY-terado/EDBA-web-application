@@ -12,12 +12,6 @@ node_modules/
 !.yarn/versions
 
 # =============================================================================
-# Backend & Local-Only Folders (Not pushed to GitHub / Vercel)
-# =============================================================================
-EDBA Backend/
-demo-request-lambda*/
-
-# =============================================================================
 # Production Builds, Vite & Hosting Output
 # =============================================================================
 /dist
@@ -46,8 +40,6 @@ demo-request-lambda*/
 *.key
 *.cert
 *.crt
-/dump
-*.bson
 
 # =============================================================================
 # Markdown & Documentation (Not needed on live production website)
